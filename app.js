@@ -36,7 +36,6 @@ const deepGet = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), 
 const pad = (i) => String(i + 1).padStart(2, "0");
 const host = (url) => new URL(url).hostname.replace(/^www\./, "");
 const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-const pastel = (i) => `var(--p${(i % 5) + 1})`;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const HOME_PROJECTS = 4;
 const gallery = (p) => (p.gallery && p.gallery.length ? p.gallery : [p.image]);
@@ -82,7 +81,7 @@ function render(d) {
   document.querySelectorAll("#mail-link, #foot-mail").forEach((el) => (el.textContent = d.profile.email));
 
   set("services-list", d.services.map((s, i) => `
-    <div class="service" style="background:${pastel(i)}">
+    <div class="service">
       <span class="ico">${svg(SERVICE_ICONS[i % SERVICE_ICONS.length])}</span>
       <div><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>
     </div>`).join(""));
@@ -105,7 +104,7 @@ function render(d) {
     const panel = document.getElementById("job-panel");
     panel.setAttribute("aria-labelledby", `job-tab-${i}`);
     panel.innerHTML = `
-      <article class="job-card" style="background:${pastel(i + 1)}">
+      <article class="job-card">
         <div class="job-top">
           <span class="chip-date">${esc(period(j.period))}</span>
           ${j.current ? `<span class="chip-now"><span class="dot"></span>Current role</span>` : ""}
@@ -154,7 +153,7 @@ function render(d) {
   set("project-count", `${d.projects.length} projects · ${[...new Set(d.projects.map((p) => p.year))].join(", ")}`);
   set("all-projects", d.projects.map((p, i) => `
     <article class="row" id="${esc(slug(p.name))}">
-      <div class="media" style="background:${pastel(i)}">
+      <div class="media">
         ${linkWrap(p, "shot-main", `<img src="${esc(gallery(p)[0])}" alt="${esc(p.name)} ${p.link ? "screenshot" : "illustration"} 1" width="1200" height="625" loading="${i < 2 ? "eager" : "lazy"}" />`)}
         ${gallery(p).length > 1 ? `<div class="thumbs" aria-label="${esc(p.name)} screenshots">
           ${gallery(p).map((src, k) => `<button type="button" class="thumb" aria-pressed="${k === 0}" aria-label="Show screenshot ${k + 1}" data-src="${esc(src)}" data-alt="${esc(p.name)} screenshot ${k + 1}">
@@ -175,15 +174,14 @@ function render(d) {
     </article>`).join(""));
 
   set("principles-list", d.principles.map((p, i) => `
-    <li style="background:${pastel(i + 1)}">
+    <li>
       <span class="n">${pad(i)}.</span>
       <span class="ico">${svg(STEP_ICONS[i % STEP_ICONS.length])}</span>
       <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>
     </li>`).join(""));
 
-  const tools = d.skills.flatMap((g) => g.items)
-    .map((t) => `<span>${esc(t)}<svg><use href="#ast"/></svg></span>`).join("");
-  set("marquee-track", tools + tools); // doubled so the loop is seamless
+  set("tools", d.skills.map((g) => `
+    <div><dt>${esc(g.category)}</dt><dd class="tags">${g.items.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</dd></div>`).join(""));
 
   set("writing-list", d.writing.map((w) => `
     <a class="post" href="${esc(w.link)}" target="_blank" rel="noopener">
@@ -200,7 +198,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function initReveal() {
   if (calm) return;
   const targets = document.querySelectorAll(
-    ".head, .page-head > :not(.doodle), .row, .service, .job-side, #job-panel, .project, .steps li, .tools-title, .post, .contact > :not(.doodle), .foot-top > *"
+    ".head, .page-head > *, .row, .service, .job-side, #job-panel, .project, .steps li, .tools-title, .tools > *, .post, .contact > *, .foot-top > *"
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -209,7 +207,7 @@ function initReveal() {
       el.classList.add("in");
       // drop the reveal classes afterwards so hover transforms work normally
       const done = (ev) => {
-        if (ev.target !== el || ev.propertyName !== "opacity") return; // ignore child and underline transitions
+        if (ev.target !== el || ev.propertyName !== "opacity") return; // ignore child transitions
         el.classList.remove("reveal", "in");
         el.removeEventListener("transitionend", done);
       };
@@ -225,29 +223,9 @@ function initReveal() {
   });
 }
 
-// count stats up from 0 when the card scrolls into view ("100k+" -> 0k+ ... 100k+)
-function initCountUp() {
-  const items = [...document.querySelectorAll("#stats dt")];
-  if (calm || !items.length) return;
-  const parsed = items.map((el) => { const m = el.textContent.match(/^(\d+)(.*)$/); return m && { el, n: +m[1], rest: m[2] }; }).filter(Boolean);
-  parsed.forEach((p) => (p.el.textContent = "0" + p.rest));
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    const t0 = performance.now(), dur = 1400;
-    const tick = (t) => {
-      const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-      parsed.forEach((p) => (p.el.textContent = Math.round(p.n * ease) + p.rest));
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }, { threshold: 0.4 });
-  io.observe(document.getElementById("stats"));
-}
-
 fetch("data.json")
   .then((r) => r.json())
-  .then((d) => { render(d); initReveal(); initCountUp(); })
+  .then((d) => { render(d); initReveal(); })
   .catch((err) => {
     console.error(err);
     document.body.insertAdjacentHTML("afterbegin", `<p style="padding:12px;text-align:center">Failed to load data.json: ${esc(err.message)}</p>`);
