@@ -109,8 +109,7 @@
       "items": [
         "Laravel AI SDK",
         "OpenAI APIs",
-        "AI-assisted workflows",
-        "Vibe coding"
+        "AI-assisted workflows"
       ]
     }
   ],
@@ -194,9 +193,9 @@
       ],
       "link": null,
       "private": true,
-      "image": "images/projects/support-desk.svg",
+      "image": "images/projects/support-desk.svg?v=2",
       "gallery": [
-        "images/projects/support-desk.svg"
+        "images/projects/support-desk.svg?v=2"
       ],
       "year": "2026",
       "category": "Business Automation"
