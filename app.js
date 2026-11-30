@@ -223,7 +223,7 @@ function initReveal() {
   });
 }
 
-fetch("data.json?v=2")
+fetch("data.json?v=3")
   .then((r) => r.json())
   .then((d) => { render(d); initReveal(); })
   .catch((err) => {
