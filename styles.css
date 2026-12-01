@@ -8,6 +8,8 @@
   --line: #d3dce6;
   --accent: #0f766e; /* teal, AA on white */
   --on-accent: #ffffff;
+  --grad-2: #0369a1; /* gradient stops, AA with --on-accent */
+  --grad-3: #4f46e5;
   color-scheme: light;
 }
 /* default theme, same palette as the GitHub profile banner */
@@ -21,6 +23,8 @@ html.dark {
   --line: #2b3a4c;
   --accent: #2dd4bf;
   --on-accent: #0d141d;
+  --grad-2: #38bdf8;
+  --grad-3: #818cf8;
   color-scheme: dark;
 }
 
@@ -100,6 +104,12 @@ html.dark .i-sun { display: block; }
   .nav.open .nav-links { display: flex; }
   .nav-links a { padding: 12px 0; font-size: 17px; }
 }
+.nav-cta {
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--accent), var(--grad-2), var(--grad-3), var(--accent)) 0 0 / 300% 100% border-box;
+}
+@media (prefers-reduced-motion: no-preference) { .nav-cta { animation: slide 4s linear infinite; } }
+@keyframes slide { to { background-position: 150% 0; } }
 @media (max-width: 480px) { .nav-cta { display: none; } }
 
 /* hero */
@@ -148,10 +158,6 @@ html.dark .i-sun { display: block; }
 .job-tab .n { grid-row: span 2; font-size: 14px; font-weight: 600; color: var(--mute); padding-top: 3px; }
 .job-tab b { color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.3; }
 .job-tab small { font-size: 14px; color: var(--mute); }
-.job-tab[aria-selected="true"] {
-  background: var(--card); border-color: var(--accent);
-  
-}
 .job-tab[aria-selected="true"] .n { color: var(--accent); }
 .edu-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; font-size: 14.5px; color: var(--mute); }
 .edu-card .label { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
@@ -181,8 +187,7 @@ html.dark .i-sun { display: block; }
   .jobs { display: none; }
   .job-acc { display: grid; gap: 12px; }
 }
-.job-item { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-.job-item[open] { border-color: var(--accent); }
+.job-item { border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); }
 .job-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; cursor: pointer; list-style: none; }
 .job-item summary::-webkit-details-marker { display: none; }
 .job-item summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--accent); }
@@ -191,6 +196,18 @@ html.dark .i-sun { display: block; }
 .job-item summary small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--mute); }
 .job-body { margin: 0 18px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
 .job-body .job-co { margin-top: 0; font-size: 15.5px; }
+
+/* active job: gradient border that travels around the card */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.job-tab[aria-selected="true"], .job-item[open] {
+  border-color: transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--spin), var(--accent), var(--grad-2), var(--grad-3), var(--line), var(--accent)) border-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .job-tab[aria-selected="true"], .job-item[open] { animation: spin 4s linear infinite; }
+}
+@keyframes spin { to { --spin: 360deg; } }
 
 .points { margin-top: 14px; display: grid; gap: 8px; }
 .points li { position: relative; padding-left: 20px; font-size: 15.5px; }
