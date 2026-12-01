@@ -90,16 +90,24 @@ function render(d) {
   const coParts = (c) => { const m = c.match(/^(.*?)\s*\((.*)\)$/); return m ? [m[1], m[2]] : [c, ""]; };
   const period = (p) => p.replace(" — ", " – ");
 
+  const jobMeta = (j) => `${esc(j.role)} · ${esc(period(j.period).replace(/ \d{4}/g, (y) => " '" + y.slice(-2)))}`;
+  const jobBody = (j) => {
+    const [co, parent] = coParts(j.company);
+    return `
+        <p class="job-co">${j.href ? `<a href="${esc(j.href)}" target="_blank" rel="noopener">${esc(co)} ↗</a>` : esc(co)}
+          ${parent ? `<small>(${esc(parent)})</small>` : ""} · <small>${esc(j.location)}</small></p>
+        <ul class="points">${j.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`;
+  };
+
   set("job-tabs", d.experience.map((j, i) => `
     <button class="job-tab" role="tab" type="button" id="job-tab-${i}" aria-controls="job-panel" aria-selected="false" data-i="${i}">
       <span class="n">${pad(i)}</span>
       <b>${esc(coParts(j.company)[0])}</b>
-      <small>${esc(j.role)} · ${esc(period(j.period).replace(/ \d{4}/g, (y) => " '" + y.slice(-2)))}</small>
+      <small>${jobMeta(j)}</small>
     </button>`).join(""));
 
   const showJob = (i) => {
     const j = d.experience[i];
-    const [co, parent] = coParts(j.company);
     document.querySelectorAll(".job-tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.i == i));
     const panel = document.getElementById("job-panel");
     panel.setAttribute("aria-labelledby", `job-tab-${i}`);
@@ -109,10 +117,7 @@ function render(d) {
           <span class="chip-date">${esc(period(j.period))}</span>
           ${j.current ? `<span class="chip-now"><span class="dot"></span>Current role</span>` : ""}
         </div>
-        <h3>${esc(j.role)}</h3>
-        <p class="job-co">${j.href ? `<a href="${esc(j.href)}" target="_blank" rel="noopener">${esc(co)} ↗</a>` : esc(co)}
-          ${parent ? `<small>(${esc(parent)})</small>` : ""} · <small>${esc(j.location)}</small></p>
-        <ul class="points">${j.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+        <h3>${esc(j.role)}</h3>${jobBody(j)}
       </article>`;
   };
   const jobTabs = document.getElementById("job-tabs");
@@ -123,6 +128,13 @@ function render(d) {
     });
     showJob(0);
   }
+
+  // phones: same jobs as an accordion, current role open
+  set("job-acc", d.experience.map((j) => `
+    <details class="job-item"${j.current ? " open" : ""}>
+      <summary><span><b>${esc(coParts(j.company)[0])}</b><small>${jobMeta(j)}</small></span></summary>
+      <div class="job-body">${jobBody(j)}</div>
+    </details>`).join(""));
 
   set("edu", `<p class="label">Education</p><b>${esc(d.education.degree)}</b>${esc(d.education.school)} · GPA ${esc(d.education.gpa)}<br>${d.languages.map((l) => `${esc(l.name)} (${esc(l.level)})`).join(" · ")}`);
 
@@ -198,7 +210,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function initReveal() {
   if (calm) return;
   const targets = document.querySelectorAll(
-    ".head, .page-head > *, .row, .service, .job-side, #job-panel, .project, .steps li, .tools-title, .tools > *, .post, .contact > *, .foot-top > *"
+    ".head, .page-head > *, .row, .service, .job-side, #job-panel, .job-item, .project, .steps li, .tools-title, .tools > *, .post, .contact > *, .foot-top > *"
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

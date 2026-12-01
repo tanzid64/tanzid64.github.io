@@ -176,11 +176,21 @@ html.dark .i-sun { display: block; }
   .job-tab .n { grid-row: auto; }
   .edu-card { display: none; }
 }
+.job-acc { display: none; }
 @media (max-width: 640px) {
-  .job-tabs { grid-template-columns: 1fr; }
-  .job-card { padding: 26px 22px; }
-  .job-card .points { grid-template-columns: 1fr; }
+  .jobs { display: none; }
+  .job-acc { display: grid; gap: 12px; }
 }
+.job-item { border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.job-item[open] { border-color: var(--accent); }
+.job-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; cursor: pointer; list-style: none; }
+.job-item summary::-webkit-details-marker { display: none; }
+.job-item summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--accent); }
+.job-item[open] summary::after { content: "−"; }
+.job-item summary b { display: block; color: var(--ink); font-weight: 600; font-size: 17px; line-height: 1.3; }
+.job-item summary small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--mute); }
+.job-body { margin: 0 18px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
+.job-body .job-co { margin-top: 0; font-size: 15.5px; }
 
 .points { margin-top: 14px; display: grid; gap: 8px; }
 .points li { position: relative; padding-left: 20px; font-size: 15.5px; }
