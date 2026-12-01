@@ -10,6 +10,7 @@
   --on-accent: #ffffff;
   --grad-2: #0369a1; /* gradient stops, AA with --on-accent */
   --grad-3: #4f46e5;
+  --warn: #b45309;
   color-scheme: light;
 }
 /* default theme, same palette as the GitHub profile banner */
@@ -25,6 +26,7 @@ html.dark {
   --on-accent: #0d141d;
   --grad-2: #38bdf8;
   --grad-3: #818cf8;
+  --warn: #fbbf24;
   color-scheme: dark;
 }
 
@@ -118,11 +120,24 @@ html.dark .i-sun { display: block; }
 .role { margin-top: 10px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; color: var(--accent); }
 .lede { margin-top: 22px; font-size: 20px; max-width: 54ch; text-wrap: pretty; }
 .hero .tags { margin-top: 28px; }
-.system { width: 100%; max-width: 420px; justify-self: end; font-family: inherit; }
-.system rect { fill: var(--card); stroke: var(--line); }
-.system text { fill: var(--mute); font-size: 13px; text-anchor: middle; }
+.system { width: 100%; max-width: 420px; justify-self: end; font-family: inherit; overflow: visible; }
+.system .box { fill: var(--card); stroke: url(#sys-line); stroke-opacity: .6; }
+.system .chip { fill: var(--c); opacity: .14; }
+.system .ico { fill: none; stroke: var(--c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.system text { fill: var(--mute); font-size: 13px; }
 .system .t { fill: var(--ink); font-size: 16px; font-weight: 600; }
-.system .wire { fill: none; stroke: var(--accent); stroke-width: 2; }
+.system .cap { font-weight: 600; text-anchor: middle; }
+.system .wire { fill: none; stroke: url(#sys-line); stroke-width: 1.5; stroke-opacity: .6; stroke-linecap: round; stroke-linejoin: round; }
+.system .manual .box, .system .wire.manual { stroke: var(--c); stroke-dasharray: 5 4; }
+.system .pulse { display: none; fill: none; stroke: var(--c, var(--grad-2)); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 16; }
+@media (prefers-reduced-motion: no-preference) {
+  .system .pulse { display: inline; animation: 3.2s linear infinite; }
+  .system .p1 { animation-name: pulse1; }
+  .system .p2 { animation-name: pulse2; }
+}
+/* manual work flows into automation, then out as results */
+@keyframes pulse1 { 45%, 100% { stroke-dashoffset: -102; } }
+@keyframes pulse2 { 0%, 45% { stroke-dashoffset: 16; } 90%, 100% { stroke-dashoffset: -102; } }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-block: 64px; gap: 48px; }
   .system { justify-self: start; }

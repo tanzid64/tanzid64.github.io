@@ -98,12 +98,25 @@
             </div>
           </div>
 
-          <svg class="system" viewBox="0 0 372 288" role="img" aria-label="System diagram: a React and Next.js web app calls a Laravel API, which uses a MySQL database and a Redis queue">
-            <path class="wire" d="M186 59v41M186 158v21M71 200v-21h230v21M180 92l6 8 6-8M65 192l6 8 6-8M295 192l6 8 6-8"/>
-            <rect x="76" y="1" width="220" height="58" rx="6"/><text class="t" x="186" y="27">Web app</text><text x="186" y="46">React, Next.js</text>
-            <rect x="76" y="100" width="220" height="58" rx="6"/><text class="t" x="186" y="126">API</text><text x="186" y="145">Laravel</text>
-            <rect x="1" y="200" width="140" height="58" rx="6"/><text class="t" x="71" y="226">Database</text><text x="71" y="245">MySQL</text>
-            <rect x="231" y="200" width="140" height="58" rx="6"/><text class="t" x="301" y="226">Queue</text><text x="301" y="245">Redis</text>
+          <svg class="system" viewBox="0 0 372 356" role="img" aria-label="Before and after: paper approvals and spreadsheet reports go through automation software built for your process, and become tracked online approvals and on-demand reports, with less paperwork">
+            <defs>
+              <linearGradient id="sys-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="372" y2="356"><stop style="stop-color:var(--accent)"/><stop offset=".5" style="stop-color:var(--grad-2)"/><stop offset="1" style="stop-color:var(--grad-3)"/></linearGradient>
+              <radialGradient id="sys-glow"><stop style="stop-color:var(--accent);stop-opacity:.13"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></radialGradient>
+            </defs>
+            <ellipse cx="186" cy="178" rx="230" ry="200" fill="url(#sys-glow)"/>
+            <text class="cap" x="186" y="14">The problem: manual work</text>
+            <path class="wire manual" style="--c:var(--warn)" d="M86 94v16a8 8 0 0 0 8 8h84a8 8 0 0 1 8 8v16M286 94v16a8 8 0 0 1-8 8h-84a8 8 0 0 0-8 8v16"/>
+            <path class="wire" d="M186 210v16a8 8 0 0 1-8 8H94a8 8 0 0 0-8 8v16M186 210v16a8 8 0 0 0 8 8h84a8 8 0 0 1 8 8v16M81 251l5 6 5-6M281 251l5 6 5-6"/>
+            <path class="pulse p1" pathLength="100" style="--c:var(--warn)" d="M86 94v16a8 8 0 0 0 8 8h84a8 8 0 0 1 8 8v16"/>
+            <path class="pulse p1" pathLength="100" style="--c:var(--warn)" d="M286 94v16a8 8 0 0 1-8 8h-84a8 8 0 0 0-8 8v16"/>
+            <path class="pulse p2" pathLength="100" style="--c:var(--accent)" d="M186 210v16a8 8 0 0 1-8 8H94a8 8 0 0 0-8 8v16"/>
+            <path class="pulse p2" pathLength="100" style="--c:var(--grad-3)" d="M186 210v16a8 8 0 0 0 8 8h84a8 8 0 0 1 8 8v16"/>
+            <g class="node manual" style="--c:var(--warn)"><rect class="box" x="1" y="26" width="170" height="68" rx="12"/><rect class="chip" x="15" y="41" width="38" height="38" rx="9"/><g class="ico" transform="translate(24 50) scale(.8333)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g><text class="t" x="65" y="57">Approvals</text><text x="65" y="76">On paper</text></g>
+            <g class="node manual" style="--c:var(--warn)"><rect class="box" x="201" y="26" width="170" height="68" rx="12"/><rect class="chip" x="215" y="41" width="38" height="38" rx="9"/><g class="ico" transform="translate(224 50) scale(.8333)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 4v16"/></g><text class="t" x="265" y="57">Reports</text><text x="265" y="76">In spreadsheets</text></g>
+            <g class="node" style="--c:var(--grad-2)"><rect class="box" x="46" y="142" width="280" height="68" rx="12"/><rect class="chip" x="60" y="157" width="38" height="38" rx="9"/><g class="ico" transform="translate(69 166) scale(.8333)"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></g><text class="t" x="110" y="173">The solution: automation</text><text x="110" y="192">Software built for your process</text></g>
+            <g class="node" style="--c:var(--accent)"><rect class="box" x="1" y="258" width="170" height="68" rx="12"/><rect class="chip" x="15" y="273" width="38" height="38" rx="9"/><g class="ico" transform="translate(24 282) scale(.8333)"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></g><text class="t" x="65" y="289">Approvals</text><text x="65" y="308">Online, tracked</text></g>
+            <g class="node" style="--c:var(--grad-3)"><rect class="box" x="201" y="258" width="170" height="68" rx="12"/><rect class="chip" x="215" y="273" width="38" height="38" rx="9"/><g class="ico" transform="translate(224 282) scale(.8333)"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></g><text class="t" x="265" y="289">Reports</text><text x="265" y="308">On demand</text></g>
+            <text class="cap" x="186" y="350">The result: less paperwork</text>
           </svg>
         </div>
       </section>
