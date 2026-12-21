@@ -139,7 +139,7 @@ function render(d) {
       <h3><a class="card-link" href="${docUrl(p)}">${esc(p.name)}</a></h3>
       <p class="sub">${esc(p.subtitle)}</p>
       <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-      <div class="links">${visit(p)}</div>
+      <div class="links">${visit(p)}<a class="doc-link" href="${docUrl(p)}">Read the project doc <i aria-hidden="true">→</i></a></div>
     </article>`).join(""));
 
   document.addEventListener("click", (e) => {
