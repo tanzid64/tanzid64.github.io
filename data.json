@@ -654,63 +654,73 @@
       }
     },
     {
-      "name": "Griebs Properties",
-      "slug": "griebs-properties",
-      "subtitle": "A real estate listing and management platform for Webbly Consulting Solutions.",
+      "name": "D&R Homes Dubai",
+      "slug": "dr-homes-dubai",
+      "subtitle": "A Dubai real estate listing platform for D&R Homes, with off-plan, secondary and rental properties.",
       "stack": [
         "Next.js",
         "Laravel",
         "MySQL",
         "Tailwind CSS",
-        "R2 Bucket"
+        "R2 Bucket",
+        "Cloudflare"
       ],
       "highlights": [
-        "Design and development of real estate listing and management features.",
-        "R2 Bucket integration for secure file storage.",
-        "Property data calculation and management.",
-        "Optimized database queries for efficient data retrieval.",
-        "VPS setup and host frontend and backend applications. And secured with Cloudflare."
+        "Design and development of the real estate listing and management features: off-plan, secondary and rental properties, developers, locations, agents and blog.",
+        "Property pages with a photo gallery, listing details, floor plans, key features, a location map and the DLD permit number.",
+        "Lead capture on every listing: brochure requests, viewing bookings, and WhatsApp or phone contact with an agent.",
+        "Property data calculation and management, including a budget calculator.",
+        "R2 Bucket integration for secure file storage, and optimized database queries for fast listing and search.",
+        "VPS setup and hosting for the frontend and backend applications, secured with Cloudflare."
       ],
-      "link": "https://griebsproperties.com/",
+      "link": "https://drhomesdubai.com/",
       "year": "2026",
       "category": "Software Development",
-      "image": "images/projects/griebs.webp",
+      "image": "images/projects/drhomes.webp",
       "gallery": [
-        "images/projects/griebs.webp",
-        "images/projects/griebs-2.webp",
-        "images/projects/griebs-3.webp"
+        "images/projects/drhomes.webp",
+        "images/projects/drhomes-2.webp",
+        "images/projects/drhomes-3.webp"
       ],
       "doc": {
-        "overview": "A Dubai real estate listing site for Griebs Properties, built for Webbly Consulting Solutions. A Next.js frontend sits on a Laravel API and lists off-plan, secondary and rental properties, along with developers, locations and market insights.",
+        "overview": "A Dubai real estate website for D&R Homes. A Next.js frontend on a Laravel API lists off-plan, secondary and rental properties, gives each one a detailed listing page, and connects buyers with the agency's property experts.",
         "features": [
           {
             "title": "Property search",
-            "body": "Filter by category, property type, bedrooms, size and price, in AED or USD."
+            "body": "Filter by primary, secondary or rental, property type, bedrooms, size and price, in AED or USD."
           },
           {
-            "title": "Off-plan, secondary and rental",
-            "body": "Separate sections for new launches, resale and rentals, plus a signature collection on the home page."
+            "title": "Detailed listing pages",
+            "body": "Photo gallery, status, payment plan, service charge and furnishing, plus floor plans, key features, a 360° view and a map of the location."
           },
           {
-            "title": "Developers and locations",
-            "body": "Pages for each developer and each Dubai area, linking to their listings."
+            "title": "Lead capture on every listing",
+            "body": "Buyers can request a brochure, book an in-person viewing, or reach an agent on WhatsApp or by phone."
+          },
+          {
+            "title": "DLD permit on each listing",
+            "body": "Every listing shows its Dubai Land Department permit number, as Dubai rules require for advertised property."
+          },
+          {
+            "title": "Agent profiles",
+            "body": "A team page and a profile for each property expert, with experience, specialization and languages."
+          },
+          {
+            "title": "Developers, locations and insights",
+            "body": "Pages for each developer and Dubai area, and a blog with market articles."
           },
           {
             "title": "Budget calculator",
-            "body": "A property cost and financing calculator on the home page."
-          },
-          {
-            "title": "Insights and blog",
-            "body": "Market articles and news managed from the backend."
+            "body": "A property cost and budget calculator on the home page."
           },
           {
             "title": "SEO",
-            "body": "Server-rendered pages with structured data (JSON-LD) and an XML sitemap."
+            "body": "Server-rendered pages with their own titles, structured data (JSON-LD) and an XML sitemap."
           }
         ],
         "security": [
-          "Frontend and backend run as separate apps on a VPS secured with Cloudflare.",
-          "All HTTP traffic is redirected to HTTPS (301).",
+          "The site runs behind Cloudflare, and all HTTP traffic is redirected to HTTPS (301).",
+          "Frontend and backend run as separate applications on the VPS.",
           "Uploaded files are kept in an R2 bucket, away from the application server.",
           "Cookie consent banner before analytics cookies are set."
         ],
@@ -738,20 +748,27 @@
           {
             "layer": "Infrastructure",
             "items": [
-              "Ubuntu VPS",
-              "Nginx",
+              "VPS",
               "Cloudflare"
             ]
           }
         ],
         "screens": [
           {
-            "src": "images/projects/griebs-doc-1.webp",
-            "caption": "Developers page"
+            "src": "images/projects/drhomes-doc-1.webp",
+            "caption": "Listing details, with quick links to the floor plan, 360° view, amenities, location, DLD permit and viewing booking"
           },
           {
-            "src": "images/projects/griebs-doc-2.webp",
-            "caption": "Blog and market insights"
+            "src": "images/projects/drhomes-doc-2.webp",
+            "caption": "Off-plan properties on the home page"
+          },
+          {
+            "src": "images/projects/drhomes-doc-3.webp",
+            "caption": "Team page with the agency's property experts"
+          },
+          {
+            "src": "images/projects/drhomes-doc-4.webp",
+            "caption": "Developers page"
           }
         ]
       }
