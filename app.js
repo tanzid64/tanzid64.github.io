@@ -4,18 +4,6 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// mobile menu
-const nav = document.querySelector(".nav");
-const menuBtn = document.getElementById("menu-btn");
-const setMenu = (open) => {
-  nav.classList.toggle("open", open);
-  menuBtn.setAttribute("aria-expanded", open);
-  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-};
-menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-document.getElementById("nav-links").addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
-document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
-
 // highlight the nav link of the section in view
 const heroBand = document.querySelector(".hero-band");
 if (heroBand) {
