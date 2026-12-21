@@ -133,9 +133,23 @@
       ]
     },
     {
+      "role": "Senior Software Engineer",
+      "company": "Webbly Consulting Solutions",
+      "location": "Uttara, Dhaka",
+      "period": "May 2024 — Present",
+      "current": true,
+      "href": "https://webblysolutions.com/",
+      "highlights": [
+        "Joined as a Junior Software Engineer in May 2024 (full-time), became Software Engineer in September 2025 and Senior Software Engineer in April 2026 (part-time).",
+        "Contributed to ERP system development with modular and reusable components.",
+        "Improved frontend performance and usability for large-scale data interfaces.",
+        "Assisted in reporting and dashboard feature development."
+      ]
+    },
+    {
       "role": "Laravel Developer",
       "company": "Kiwii IT",
-      "location": "Dhaka",
+      "location": "Uttara, Dhaka",
       "period": "Sep 2025 — June 2026",
       "current": false,
       "href": "https://kiwiiit.com/",
@@ -148,19 +162,6 @@
         "Developed automated reporting systems (PDF, CSV, Excel exports).",
         "AI automation: Whatsapp auto replay with self hosted n8n and automated product SEO generation.",
         "Managed production infrastructure, CI/CD pipelines, and VPS deployments."
-      ]
-    },
-    {
-      "role": "Junior Software Developer",
-      "company": "Digiwinners",
-      "location": "Dhaka",
-      "period": "Jan 2024 — Sep 2025",
-      "current": false,
-      "href": "https://digiwinners.com/en",
-      "highlights": [
-        "Contributed to ERP system development with modular and reusable components.",
-        "Improved frontend performance and usability for large-scale data interfaces.",
-        "Assisted in reporting and dashboard feature development."
       ]
     }
   ],

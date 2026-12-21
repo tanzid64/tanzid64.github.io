@@ -290,7 +290,7 @@ function initReveal() {
   });
 }
 
-fetch("data.json?v=6")
+fetch("data.json?v=7")
   .then((r) => r.json())
   .then((d) => { render(d); initReveal(); hideLoader(); clearSkeletons(); })
   .catch((err) => {
