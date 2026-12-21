@@ -26,8 +26,8 @@
       "label": "Companies, ERP & SaaS focus"
     },
     {
-      "value": "100k+",
-      "label": "Records handled per UI"
+      "value": "1M+",
+      "label": "Records handled"
     },
     {
       "value": "6×",
@@ -37,7 +37,7 @@
   "services": [
     {
       "title": "ERP & business systems",
-      "body": "Sales, finance, HR and approval workflows with role-based access, audit trails and reports that stay fast at 100k+ records."
+      "body": "Sales, finance, HR and approval workflows with role-based access, audit trails and reports that stay fast with millions of records."
     },
     {
       "title": "SaaS & web applications",
