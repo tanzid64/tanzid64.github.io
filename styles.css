@@ -244,7 +244,12 @@ details.more .points { margin-top: 10px; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 40px; }
 .project .shot { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
 .project .shot img { width: 100%; height: auto; aspect-ratio: 1200 / 625; object-fit: cover; object-position: top; transition: transform .5s ease; }
-.project .shot:hover img { transform: scale(1.03); }
+.project:hover .shot img { transform: scale(1.03); }
+/* whole card opens the project doc; the links row stays clickable on its own */
+.project { position: relative; }
+.card-link::after { content: ""; position: absolute; inset: 0; }
+.project:hover .card-link { color: var(--accent); }
+.project .links { position: relative; z-index: 1; }
 .project .meta { margin-top: 24px; font-size: 13px; font-weight: 600; color: var(--mute); }
 .project h3 { margin-top: 6px; font-size: 28px; line-height: 1.2; }
 .project .sub { margin-top: 8px; font-size: 16px; }

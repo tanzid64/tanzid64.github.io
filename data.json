@@ -167,6 +167,7 @@
   "projects": [
     {
       "name": "AI Customer Support Platform",
+      "slug": "ai-customer-support-platform",
       "subtitle": "WhatsApp Business API and Messenger support desk with AI auto-replies, a web app and a Flutter Android app, for a B2B e-commerce company.",
       "stack": [
         "Go",
@@ -290,6 +291,7 @@
     },
     {
       "name": "Lanka Express Agency Management System",
+      "slug": "lanka-express-agency-management-system",
       "subtitle": "Lanka Express, visa and immigration consultancy, Dhaka",
       "stack": [
         "Laravel",
@@ -407,6 +409,7 @@
     },
     {
       "name": "FBS",
+      "slug": "fbs",
       "subtitle": "Faculty of Business Studies, University of Dhaka",
       "stack": [
         "Laravel",
@@ -525,6 +528,7 @@
     },
     {
       "name": "EMBA Admission",
+      "slug": "emba-admission",
       "subtitle": "Executive MBA Admission system, Faculty of Business Studies, University of Dhaka",
       "stack": [
         "Laravel",
@@ -651,6 +655,7 @@
     },
     {
       "name": "Griebs Properties",
+      "slug": "griebs-properties",
       "subtitle": "A real estate listing and management platform for Webbly Consulting Solutions.",
       "stack": [
         "Next.js",
@@ -753,6 +758,7 @@
     },
     {
       "name": "Faith Journey Bangladesh",
+      "slug": "faith-journey-bangladesh",
       "subtitle": "A single vendor e-commerce platform for cloathing products in Bangladesh.",
       "stack": [
         "Laravel",

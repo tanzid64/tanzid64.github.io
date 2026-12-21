@@ -36,9 +36,8 @@ const deepGet = (o, p) => p.split(".").reduce((a, k) => (a == null ? a : a[k]), 
 const pad = (i) => String(i + 1).padStart(2, "0");
 const host = (url) => new URL(url).hostname.replace(/^www\./, "");
 const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const HOME_PROJECTS = 4;
-const docUrl = (p) => `project.html?p=${slug(p.name)}`;
+const docUrl = (p) => `/${p.slug}`;
 const gallery = (p) => (p.gallery && p.gallery.length ? p.gallery : [p.image]);
 // projects without a public site (private client work) get no outbound link
 const linkWrap = (p, cls, inner) => p.link
@@ -143,13 +142,12 @@ function render(d) {
 
   set("projects-list", d.projects.slice(0, HOME_PROJECTS).map((p, i) => `
     <article class="project">
-      ${linkWrap(p, "shot", `<img src="${esc(p.image)}" alt="" width="1200" height="625" loading="lazy" />`)}
+      <div class="shot"><img src="${esc(p.image)}" alt="" width="1200" height="625" loading="lazy" /></div>
       <p class="meta">${pad(i)} · ${esc(p.year)}</p>
-      <h3>${esc(p.name)}</h3>
+      <h3><a class="card-link" href="${docUrl(p)}">${esc(p.name)}</a></h3>
       <p class="sub">${esc(p.subtitle)}</p>
       <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
       <div class="links">
-        <a class="doc-link" href="${docUrl(p)}">Project doc <i aria-hidden="true">→</i></a>
         ${visit(p)}
         <details class="more"><summary>What I built</summary>${points(p.highlights, 99)}</details>
       </div>
@@ -165,7 +163,7 @@ function render(d) {
   });
   set("project-count", `${d.projects.length} projects · ${[...new Set(d.projects.map((p) => p.year))].join(", ")}`);
   set("all-projects", d.projects.map((p, i) => `
-    <article class="row" id="${esc(slug(p.name))}">
+    <article class="row" id="${esc(p.slug)}">
       <div class="media">
         ${linkWrap(p, "shot-main", `<img src="${esc(gallery(p)[0])}" alt="${esc(p.name)} ${p.link ? "screenshot" : "illustration"} 1" width="1200" height="625" loading="${i < 2 ? "eager" : "lazy"}" />`)}
         ${gallery(p).length > 1 ? `<div class="thumbs" aria-label="${esc(p.name)} screenshots">
@@ -213,10 +211,12 @@ const SHIELD = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
 function renderDoc(d) {
   const root = document.getElementById("doc");
   if (!root) return;
-  const i = d.projects.findIndex((p) => slug(p.name) === new URLSearchParams(location.search).get("p"));
+  // /<slug> in production; project.html?p=<slug> still works for older links
+  const want = new URLSearchParams(location.search).get("p") || location.pathname.split("/").pop().replace(/\.html$/, "");
+  const i = d.projects.findIndex((p) => p.slug === want);
   const p = d.projects[i], doc = p && p.doc;
   if (!doc) {
-    root.innerHTML = `<p>Project not found. <a class="doc-link" href="projects.html">See all projects →</a></p>`;
+    root.innerHTML = `<p>Project not found. <a class="doc-link" href="/projects.html">See all projects →</a></p>`;
     return;
   }
   document.title = `${p.name} · Md Tanzid Haque`;
@@ -293,7 +293,7 @@ function initReveal() {
   });
 }
 
-fetch("data.json?v=4")
+fetch("data.json?v=5")
   .then((r) => r.json())
   .then((d) => { render(d); initReveal(); })
   .catch((err) => {
