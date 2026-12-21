@@ -34,13 +34,15 @@ html.dark {
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
   background: var(--page); color: var(--body);
-  font: 400 17px/1.65 "IBM Plex Sans", system-ui, sans-serif;
+  font: 400 17px/1.65 "Atkinson Hyperlegible Next", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { color: var(--ink); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+/* body text is Atkinson Hyperlegible Next; headings and the name keep IBM Plex Sans */
+h1, h2, h3, h4, .brand-name { font-family: "IBM Plex Sans", system-ui, sans-serif; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
