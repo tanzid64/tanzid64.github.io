@@ -317,7 +317,8 @@ html.dark .i-sun { display: block; }
 .doc-toc .label { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
 .doc-toc ol { display: grid; gap: 2px; border-left: 1px solid var(--line); }
 .doc-toc a { display: block; padding: 4px 0 4px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: 15px; color: var(--mute); }
-.doc-toc a:hover { color: var(--accent); border-left-color: var(--accent); }
+.doc-toc a:hover, .doc-toc a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); }
+.doc-toc a[aria-current="true"] { font-weight: 500; }
 .doc-body { display: grid; gap: 64px; min-width: 0; }
 .doc-body h2 { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; margin-bottom: 20px; }
 .doc-lede { font-size: 18px; max-width: 68ch; }

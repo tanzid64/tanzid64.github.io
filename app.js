@@ -249,6 +249,16 @@ function renderDoc(d) {
       </section>` : ""}
       <section id="built"><h2>What I built</h2><ul class="points">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></section>
     </div>`;
+
+  // highlight the menu entry of the section being read: the last heading that scrolled up under the sticky nav
+  const secs = [...root.querySelectorAll(".doc-body > section")];
+  const tocLinks = [...root.querySelectorAll(".doc-toc a")];
+  const spy = () => {
+    const cur = secs.filter((sec) => sec.getBoundingClientRect().top <= 150).pop();
+    tocLinks.forEach((a) => a.setAttribute("aria-current", !!cur && a.hash === "#" + cur.id));
+  };
+  addEventListener("scroll", spy, { passive: true });
+  spy();
 }
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
