@@ -26,7 +26,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TSESWXG19"></script>
@@ -39,17 +39,6 @@
   </head>
 
   <body>
-    <!-- page loader: the TH monogram draws itself while data.json loads -->
-    <div class="loader" aria-hidden="true">
-      <span class="loader-mark">
-        <svg viewBox="0 0 40 40">
-          <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 11.5h14" pathLength="1"/><path d="M15 11.5v17" pathLength="1"/><path d="M15 20h11" pathLength="1"/><path d="M26 11.5v17" pathLength="1"/>
-          </g>
-          <circle cx="31" cy="28.5" r="2.2" class="brand-dot"/>
-        </svg>
-      </span>
-    </div>
     <header class="nav">
       <div class="wrap nav-row">
         <a href="/" class="brand" aria-label="Tanzid Haque, home">
@@ -90,11 +79,24 @@
       <section id="doc-hero" class="band">
         <div class="wrap doc-hero" id="doc-hero-body">
           <a href="/projects" class="back-link">← All projects</a>
+          <!-- skeleton, removed when data.json renders -->
+          <div class="sk-group sk-hero" data-sk aria-hidden="true">
+            <span class="sk sk-line" style="width:180px"></span>
+            <span class="sk sk-title" style="width:min(520px, 80%)"></span>
+            <span class="sk sk-line" style="width:min(560px, 92%)"></span><span class="sk sk-line" style="width:min(380px, 70%)"></span>
+            <div class="doc-media"><span class="sk sk-shot"></span></div>
+          </div>
         </div>
       </section>
 
       <section class="section">
-        <div class="wrap doc" id="doc"></div>
+        <div class="wrap doc" id="doc">
+          <div class="doc-toc sk-group" aria-hidden="true"><span class="sk sk-line" style="width:90px"></span><span class="sk sk-line" style="width:80px"></span><span class="sk sk-line" style="width:100px"></span><span class="sk sk-line" style="width:70px"></span><span class="sk sk-line" style="width:95px"></span><span class="sk sk-line" style="width:85px"></span></div>
+          <div class="doc-body" aria-hidden="true">
+            <div class="sk-group"><span class="sk sk-h2"></span><span class="sk sk-line" style="width:100%"></span><span class="sk sk-line" style="width:94%"></span><span class="sk sk-line" style="width:60%"></span></div>
+            <div class="sk-group"><span class="sk sk-h2"></span><div class="feat-grid"><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span></div></div>
+          </div>
+        </div>
       </section>
 
       <section id="contact" class="band">
@@ -166,6 +168,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=12"></script>
+    <script src="app.js?v=13"></script>
   </body>
 </html>

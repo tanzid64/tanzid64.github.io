@@ -264,6 +264,9 @@ function renderDoc(d) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// skeletons inside rendered containers are replaced anyway; this removes the rest (doc hero, or all of them on error)
+const clearSkeletons = () => document.querySelectorAll("[data-sk], .sk-row, .sk-group").forEach((e) => e.remove());
+
 // fade the loader out once content is in, but not before the logo has finished drawing
 function hideLoader() {
   const el = document.querySelector(".loader");
@@ -301,9 +304,10 @@ function initReveal() {
 
 fetch("data.json?v=6")
   .then((r) => r.json())
-  .then((d) => { render(d); initReveal(); hideLoader(); })
+  .then((d) => { render(d); initReveal(); hideLoader(); clearSkeletons(); })
   .catch((err) => {
     console.error(err);
     hideLoader();
+    clearSkeletons();
     document.body.insertAdjacentHTML("afterbegin", `<p style="padding:12px;text-align:center">Failed to load data.json: ${esc(err.message)}</p>`);
   });
