@@ -264,6 +264,12 @@ function renderDoc(d) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// fade the loader out once content is in, but not before the logo has finished drawing
+function hideLoader() {
+  const el = document.querySelector(".loader");
+  if (el) setTimeout(() => el.classList.add("done"), calm ? 0 : Math.max(0, 1000 - performance.now()));
+}
+
 // fade-up on scroll, staggered among siblings
 function initReveal() {
   if (calm) return;
@@ -295,8 +301,9 @@ function initReveal() {
 
 fetch("data.json?v=6")
   .then((r) => r.json())
-  .then((d) => { render(d); initReveal(); })
+  .then((d) => { render(d); initReveal(); hideLoader(); })
   .catch((err) => {
     console.error(err);
+    hideLoader();
     document.body.insertAdjacentHTML("afterbegin", `<p style="padding:12px;text-align:center">Failed to load data.json: ${esc(err.message)}</p>`);
   });

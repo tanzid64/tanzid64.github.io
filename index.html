@@ -26,7 +26,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TSESWXG19"></script>
@@ -39,6 +39,17 @@
   </head>
 
   <body>
+    <!-- page loader: the TH monogram draws itself while data.json loads -->
+    <div class="loader" aria-hidden="true">
+      <span class="loader-mark">
+        <svg viewBox="0 0 40 40">
+          <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 11.5h14" pathLength="1"/><path d="M15 11.5v17" pathLength="1"/><path d="M15 20h11" pathLength="1"/><path d="M26 11.5v17" pathLength="1"/>
+          </g>
+          <circle cx="31" cy="28.5" r="2.2" class="brand-dot"/>
+        </svg>
+      </span>
+    </div>
     <header class="nav">
       <div class="wrap nav-row">
         <a href="/" class="brand" aria-label="Tanzid Haque, home">
@@ -262,6 +273,6 @@
       </div>
     </footer>
 
-    <script src="app.js?v=11"></script>
+    <script src="app.js?v=12"></script>
   </body>
 </html>
