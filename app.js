@@ -38,6 +38,7 @@ const host = (url) => new URL(url).hostname.replace(/^www\./, "");
 const set = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const HOME_PROJECTS = 4;
+const docUrl = (p) => `project.html?p=${slug(p.name)}`;
 const gallery = (p) => (p.gallery && p.gallery.length ? p.gallery : [p.image]);
 // projects without a public site (private client work) get no outbound link
 const linkWrap = (p, cls, inner) => p.link
@@ -148,13 +149,13 @@ function render(d) {
       <p class="sub">${esc(p.subtitle)}</p>
       <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
       <div class="links">
+        <a class="doc-link" href="${docUrl(p)}">Project doc <i aria-hidden="true">→</i></a>
         ${visit(p)}
         <details class="more"><summary>What I built</summary>${points(p.highlights, 99)}</details>
       </div>
     </article>`).join(""));
 
-  const allRows = document.getElementById("all-projects");
-  if (allRows) allRows.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => {
     const t = e.target.closest(".thumb");
     if (!t) return;
     const media = t.closest(".media"), main = media.querySelector(".shot-main img");
@@ -177,13 +178,15 @@ function render(d) {
         <p class="meta">${pad(i)} · ${esc(p.year)} · ${esc(p.category)}</p>
         <h2>${esc(p.name)}</h2>
         <p class="sub">${esc(p.subtitle)}</p>
-        ${visit(p)}
+        <div class="row-links">${visit(p)}<a class="doc-link" href="${docUrl(p)}">Read the project doc <i aria-hidden="true">→</i></a></div>
         <h3 class="row-label">What I built</h3>
         <ul class="points">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
         <h3 class="row-label">Tech stack</h3>
         <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
       </div>
     </article>`).join(""));
+
+  renderDoc(d);
 
   set("principles-list", d.principles.map((p, i) => `
     <li>
@@ -204,13 +207,68 @@ function render(d) {
     </a>`).join(""));
 }
 
+const SHIELD = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>';
+
+// project.html?p=<slug>: one project written up as a doc
+function renderDoc(d) {
+  const root = document.getElementById("doc");
+  if (!root) return;
+  const i = d.projects.findIndex((p) => slug(p.name) === new URLSearchParams(location.search).get("p"));
+  const p = d.projects[i], doc = p && p.doc;
+  if (!doc) {
+    root.innerHTML = `<p>Project not found. <a class="doc-link" href="projects.html">See all projects →</a></p>`;
+    return;
+  }
+  document.title = `${p.name} · Md Tanzid Haque`;
+  const shots = [...gallery(p).map((src, k) => ({ src, caption: `${p.name} screenshot ${k + 1}` })), ...doc.screens];
+  const sections = [
+    ["overview", "Overview"], ["features", "Features"], ["security", "Security"],
+    ["technology", "Technology"], ...(doc.screens.length ? [["screenshots", "Screenshots"]] : []), ["built", "What I built"],
+  ];
+
+  document.getElementById("doc-hero-body").insertAdjacentHTML("beforeend", `
+    <p class="meta">${pad(i)} · ${esc(p.year)} · ${esc(p.category)}</p>
+    <h1>${esc(p.name)}</h1>
+    <p class="lede">${esc(p.subtitle)}</p>
+    ${visit(p)}
+    <div class="media doc-media">
+      ${linkWrap(p, "shot-main", `<img src="${esc(shots[0].src)}" alt="${esc(shots[0].caption)}" width="1200" height="625" />`)}
+      ${shots.length > 1 ? `<div class="thumbs">${shots.map((s, k) => `
+        <button type="button" class="thumb" aria-pressed="${k === 0}" aria-label="Show screenshot ${k + 1}" data-src="${esc(s.src)}" data-alt="${esc(s.caption)}">
+          <img src="${esc(s.src)}" alt="" width="1200" height="625" loading="lazy" />
+        </button>`).join("")}</div>` : ""}
+    </div>`);
+
+  root.innerHTML = `
+    <nav class="doc-toc" aria-label="On this page">
+      <p class="label">On this page</p>
+      <ol>${sections.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol>
+    </nav>
+    <div class="doc-body">
+      <section id="overview"><h2>Overview</h2><p class="doc-lede">${esc(doc.overview)}</p></section>
+      <section id="features"><h2>Features</h2>
+        <div class="feat-grid">${doc.features.map((f) => `<div class="feat"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></div>`).join("")}</div>
+      </section>
+      <section id="security"><h2>Security protections</h2>
+        <ul class="sec-list">${doc.security.map((s) => `<li><span class="ico">${SHIELD}</span>${esc(s)}</li>`).join("")}</ul>
+      </section>
+      <section id="technology"><h2>Technology</h2>
+        <dl class="tech">${doc.tech.map((t) => `<div><dt>${esc(t.layer)}</dt><dd class="tags">${t.items.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</dd></div>`).join("")}</dl>
+      </section>
+      ${doc.screens.length ? `<section id="screenshots"><h2>Screenshots</h2>
+        <div class="screens">${doc.screens.map((s) => `<figure><img src="${esc(s.src)}" alt="${esc(s.caption)}" width="1200" height="625" loading="lazy" /><figcaption>${esc(s.caption)}</figcaption></figure>`).join("")}</div>
+      </section>` : ""}
+      <section id="built"><h2>What I built</h2><ul class="points">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul></section>
+    </div>`;
+}
+
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // fade-up on scroll, staggered among siblings
 function initReveal() {
   if (calm) return;
   const targets = document.querySelectorAll(
-    ".head, .page-head > *, .row, .service, .job-side, #job-panel, .job-item, .project, .steps li, .tools-title, .tools > *, .post, .contact > *, .foot-top > *"
+    ".head, .page-head > *, .doc-body > section, .row, .service, .job-side, #job-panel, .job-item, .project, .steps li, .tools-title, .tools > *, .post, .contact > *, .foot-top > *"
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -235,7 +293,7 @@ function initReveal() {
   });
 }
 
-fetch("data.json?v=3")
+fetch("data.json?v=4")
   .then((r) => r.json())
   .then((d) => { render(d); initReveal(); })
   .catch((err) => {

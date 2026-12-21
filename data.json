@@ -198,7 +198,95 @@
         "images/projects/support-desk.svg?v=2"
       ],
       "year": "2026",
-      "category": "Business Automation"
+      "category": "Business Automation",
+      "doc": {
+        "overview": "A support desk for a B2B e-commerce company. It pulls WhatsApp Business and Facebook Messenger conversations into one inbox, lets an AI assistant answer first, and hands each chat to a human agent on the web or on Android when a person is needed.",
+        "features": [
+          {
+            "title": "One inbox for every channel",
+            "body": "WhatsApp and Messenger chats arrive in a single live inbox over WebSockets, with agent assignment, canned responses, SLA tracking and analytics."
+          },
+          {
+            "title": "AI first responder",
+            "body": "An AI assistant (OpenAI, Anthropic, Google or DeepSeek) answers queued chats and stops the moment an agent replies."
+          },
+          {
+            "title": "Clean human handoff",
+            "body": "Customers can ask for a person at any time, and a photo or file from the customer hands the chat to an agent automatically."
+          },
+          {
+            "title": "Messenger and Page comments",
+            "body": "A separate Messenger inbox with history sync, reactions and read receipts, plus AI moderation of Facebook Page comments."
+          },
+          {
+            "title": "Native Android app",
+            "body": "Flutter app with realtime chat, read ticks, reactions, internal notes, templates and a transfers queue with SLA badges."
+          },
+          {
+            "title": "Push that opens the right chat",
+            "body": "Notifications through Firebase Cloud Messaging and OneSignal; tapping one opens the exact conversation."
+          },
+          {
+            "title": "Image editor in the composer",
+            "body": "Crop, rotate, draw, add text and blur before sending, in the style of WhatsApp, covered by end-to-end tests."
+          }
+        ],
+        "security": [
+          "Bearer-token authentication for the mobile API, with native Google sign-in for agents.",
+          "AI moderation flags spam and fraud attempts in Facebook Page comments.",
+          "The AI never talks over a person: it pauses as soon as an agent replies, so customers are not given conflicting answers.",
+          "Customer media is stored on Cloudflare R2 and served through a CDN, not from the application server.",
+          "Every push is scanned for malware (ClamAV) in CI before it can be deployed."
+        ],
+        "tech": [
+          {
+            "layer": "Backend",
+            "items": [
+              "Go",
+              "PostgreSQL",
+              "Redis",
+              "WebSockets"
+            ]
+          },
+          {
+            "layer": "Web app",
+            "items": [
+              "Vue 3",
+              "TypeScript"
+            ]
+          },
+          {
+            "layer": "Mobile",
+            "items": [
+              "Flutter",
+              "Riverpod",
+              "Firebase Cloud Messaging",
+              "OneSignal"
+            ]
+          },
+          {
+            "layer": "Channels and AI",
+            "items": [
+              "WhatsApp Cloud API",
+              "Messenger API",
+              "OpenAI",
+              "Anthropic",
+              "Google",
+              "DeepSeek"
+            ]
+          },
+          {
+            "layer": "Infrastructure",
+            "items": [
+              "Docker",
+              "Coolify",
+              "Nginx",
+              "Cloudflare R2"
+            ]
+          }
+        ],
+        "screens": []
+      }
     },
     {
       "name": "Lanka Express Agency Management System",
@@ -231,7 +319,91 @@
         "images/projects/lanka.webp",
         "images/projects/lanka-2.webp",
         "images/projects/lanka-3.webp"
-      ]
+      ],
+      "doc": {
+        "overview": "An internal CRM and the public website for Lanka Express, a visa and immigration consultancy in Dhaka. One Laravel application runs the marketing site, captures leads, and tracks every client from the first inquiry to the visa decision and the final payment.",
+        "features": [
+          {
+            "title": "Lead-to-visa pipeline",
+            "body": "Leads, meetings and minutes, conversion to customers, then visa cases with document checklists, tasks and deadlines."
+          },
+          {
+            "title": "Finance module",
+            "body": "Invoices with a draft-to-paid lifecycle, payments and refunds, and aging and collections reports."
+          },
+          {
+            "title": "Branded documents",
+            "body": "PDF invoices, receipts, NOCs, salary certificates, pay slips and appointment letters, each with a verification QR code."
+          },
+          {
+            "title": "Seven visa landing pages",
+            "body": "Student, work, travel, business, family, permanent residency and transit pages, each with its own call to action."
+          },
+          {
+            "title": "Free assessment and WhatsApp capture",
+            "body": "Inquiry forms on every page and a free profile assessment flow feed straight into the CRM as leads."
+          },
+          {
+            "title": "Page builder with SEO",
+            "body": "Section-based builder for public pages, with server-rendered meta tags, canonical URLs and a sitemap."
+          },
+          {
+            "title": "Dashboard analytics",
+            "body": "Live numbers for leads, open cases and finance on the staff dashboard."
+          }
+        ],
+        "security": [
+          "Role- and permission-based access control, with a full audit log of who changed what.",
+          "Race-safe invoice and receipt numbering, so two staff saving at the same moment never get the same number.",
+          "QR-code verification on every generated document, so an embassy or employer can check it is genuine.",
+          "CSRF tokens on every form; the session cookie is Secure, HttpOnly and SameSite=Lax.",
+          "A hidden honeypot field on public inquiry forms filters out spam bots without a CAPTCHA.",
+          "The site sits behind Cloudflare, and CI runs a ClamAV malware scan before each deploy."
+        ],
+        "tech": [
+          {
+            "layer": "Backend",
+            "items": [
+              "Laravel",
+              "PHP 8.4",
+              "MySQL",
+              "mPDF"
+            ]
+          },
+          {
+            "layer": "Frontend",
+            "items": [
+              "Inertia.js",
+              "React",
+              "TypeScript",
+              "TailwindCSS"
+            ]
+          },
+          {
+            "layer": "Infrastructure",
+            "items": [
+              "Hostinger",
+              "Cloudflare",
+              "GitHub Actions",
+              "ClamAV"
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "src": "images/projects/lanka-doc-1.webp",
+            "caption": "Study Abroad landing page, with a free assessment call to action and WhatsApp chat"
+          },
+          {
+            "src": "images/projects/lanka-doc-2.webp",
+            "caption": "About page, managed through the section-based page builder"
+          },
+          {
+            "src": "images/projects/lanka-doc-3.webp",
+            "caption": "Work Abroad landing page, one of seven visa-type pages"
+          }
+        ]
+      }
     },
     {
       "name": "FBS",
@@ -261,7 +433,95 @@
         "images/projects/fbs.webp",
         "images/projects/fbs-2.webp",
         "images/projects/fbs-3.webp"
-      ]
+      ],
+      "doc": {
+        "overview": "The public website of the Faculty of Business Studies, University of Dhaka: nine departments, programs from BBA to PhD and DBA, notices, news, research and faculty profiles. Every page is edited from the admin panel through a block-based page builder, so staff never need a developer to publish.",
+        "features": [
+          {
+            "title": "Block-based page builder",
+            "body": "A three-pane drag-and-build editor with a block registry and renderer, and blocks that read data from the record being shown."
+          },
+          {
+            "title": "Layout-driven detail pages",
+            "body": "Departments, programs and faculty share layouts that any single record can override."
+          },
+          {
+            "title": "Academic directory",
+            "body": "Nine departments, faculty listed by department, and program pages from BBA and MBA to MPhil, PhD and DBA."
+          },
+          {
+            "title": "Notices, news and research",
+            "body": "Searchable notices, news and events, research publications, the Bureau of Business Research, and downloads."
+          },
+          {
+            "title": "Admin-managed SEO",
+            "body": "Titles, descriptions and meta tags for every public page are set from the admin panel."
+          },
+          {
+            "title": "Media library on R2",
+            "body": "Images and documents are stored on Cloudflare R2 object storage."
+          }
+        ],
+        "security": [
+          "Found and removed an obfuscated backdoor hidden in the inherited build config.",
+          "Added a ClamAV malware scan to CI, so a planted file fails the build instead of reaching the server.",
+          "All HTTP traffic is redirected to HTTPS (301).",
+          "CSRF protection on forms; session cookies are Secure, HttpOnly and SameSite=Lax.",
+          "Content changes go through the authenticated admin panel only; the public site is read-only.",
+          "Test coverage for the block builder and page conversion, so changes do not silently break pages."
+        ],
+        "tech": [
+          {
+            "layer": "Backend",
+            "items": [
+              "Laravel",
+              "PHP 8.4",
+              "MySQL"
+            ]
+          },
+          {
+            "layer": "Frontend",
+            "items": [
+              "Livewire",
+              "TailwindCSS"
+            ]
+          },
+          {
+            "layer": "Storage",
+            "items": [
+              "Cloudflare R2"
+            ]
+          },
+          {
+            "layer": "Infrastructure",
+            "items": [
+              "VPS",
+              "LiteSpeed",
+              "Docker",
+              "CI/CD",
+              "ClamAV"
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "src": "images/projects/fbs-doc-1.webp",
+            "caption": "Department of Accounting page, built from a shared department layout"
+          },
+          {
+            "src": "images/projects/fbs-doc-2.webp",
+            "caption": "BBA program page with at-a-glance facts"
+          },
+          {
+            "src": "images/projects/fbs-doc-3.webp",
+            "caption": "Notices index with search"
+          },
+          {
+            "src": "images/projects/fbs-doc-4.webp",
+            "caption": "Faculty directory, filtered by department"
+          }
+        ]
+      }
     },
     {
       "name": "EMBA Admission",
@@ -292,7 +552,102 @@
         "images/projects/emba.webp",
         "images/projects/emba-2.webp",
         "images/projects/emba-3.webp"
-      ]
+      ],
+      "doc": {
+        "overview": "The end-to-end admission system for the Executive MBA at the Faculty of Business Studies, University of Dhaka. It covers online application, payment, the admission test, viva, merit-based subject allocation and final admission. Paid applicants grew from 600–700 to 1,100–1,300 per intake, about 80% more.",
+        "features": [
+          {
+            "title": "Applicant portal",
+            "body": "Registration, application forms, payment status, admit cards and results in one account."
+          },
+          {
+            "title": "bKash payments",
+            "body": "Online payment with PDF receipts and payment reconciliation for the accounts office."
+          },
+          {
+            "title": "Automated admission pipeline",
+            "body": "Excel/CSV marks import, absence handling, configurable viva eligibility, capacity-based viva boards and seat reallocation rounds."
+          },
+          {
+            "title": "Eligibility rules on the site",
+            "body": "A public eligibility page explains the points system applicants are scored on before they apply."
+          },
+          {
+            "title": "Multi-channel notifications",
+            "body": "Templated email and SMS with bulk sending, delivery tracking and retries, plus Telegram alerts for admins."
+          },
+          {
+            "title": "Support tickets",
+            "body": "Applicants raise tickets with attachments; staff reply with internal notes and live notification bells."
+          },
+          {
+            "title": "Analytics and reports",
+            "body": "Daily and hourly admission analytics, a drag-and-drop report builder, and Excel, CSV and PDF exports."
+          },
+          {
+            "title": "Multi-batch cycles",
+            "body": "Per-batch accounts, bulk batch transfers with rollback, and a portal that closes itself between intakes."
+          }
+        ],
+        "security": [
+          "OTP verification at sign-up and login.",
+          "Protection against duplicate bKash callbacks, so a payment can never be counted twice.",
+          "Role-based admin access, plus an impersonate-applicant mode so support staff can see an applicant's view without asking for a password.",
+          "CSRF tokens on every form; session cookies are Secure, HttpOnly and SameSite=Lax.",
+          "Registration closes automatically when no admission window is open.",
+          "Queue workers run on a schedule, and CI scans every push with ClamAV before deploying to cPanel."
+        ],
+        "tech": [
+          {
+            "layer": "Backend",
+            "items": [
+              "Laravel",
+              "PHP 8.4",
+              "MySQL",
+              "Queues"
+            ]
+          },
+          {
+            "layer": "Frontend",
+            "items": [
+              "Livewire",
+              "TailwindCSS"
+            ]
+          },
+          {
+            "layer": "Integrations",
+            "items": [
+              "bKash",
+              "SMS gateway",
+              "Email",
+              "Telegram Bot API"
+            ]
+          },
+          {
+            "layer": "Infrastructure",
+            "items": [
+              "VPS",
+              "cPanel",
+              "GitHub Actions",
+              "ClamAV"
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "src": "images/projects/emba-doc-1.webp",
+            "caption": "Eligibility page with the points table applicants are scored on"
+          },
+          {
+            "src": "images/projects/emba-doc-2.webp",
+            "caption": "Applicant login"
+          },
+          {
+            "src": "images/projects/emba-doc-3.webp",
+            "caption": "FAQ with expandable answers in Bangla"
+          }
+        ]
+      }
     },
     {
       "name": "Griebs Properties",
@@ -319,7 +674,82 @@
         "images/projects/griebs.webp",
         "images/projects/griebs-2.webp",
         "images/projects/griebs-3.webp"
-      ]
+      ],
+      "doc": {
+        "overview": "A Dubai real estate listing site for Griebs Properties, built for Webbly Consulting Solutions. A Next.js frontend sits on a Laravel API and lists off-plan, secondary and rental properties, along with developers, locations and market insights.",
+        "features": [
+          {
+            "title": "Property search",
+            "body": "Filter by category, property type, bedrooms, size and price, in AED or USD."
+          },
+          {
+            "title": "Off-plan, secondary and rental",
+            "body": "Separate sections for new launches, resale and rentals, plus a signature collection on the home page."
+          },
+          {
+            "title": "Developers and locations",
+            "body": "Pages for each developer and each Dubai area, linking to their listings."
+          },
+          {
+            "title": "Budget calculator",
+            "body": "A property cost and financing calculator on the home page."
+          },
+          {
+            "title": "Insights and blog",
+            "body": "Market articles and news managed from the backend."
+          },
+          {
+            "title": "SEO",
+            "body": "Server-rendered pages with structured data (JSON-LD) and an XML sitemap."
+          }
+        ],
+        "security": [
+          "Frontend and backend run as separate apps on a VPS secured with Cloudflare.",
+          "All HTTP traffic is redirected to HTTPS (301).",
+          "Uploaded files are kept in an R2 bucket, away from the application server.",
+          "Cookie consent banner before analytics cookies are set."
+        ],
+        "tech": [
+          {
+            "layer": "Frontend",
+            "items": [
+              "Next.js",
+              "Tailwind CSS"
+            ]
+          },
+          {
+            "layer": "Backend",
+            "items": [
+              "Laravel",
+              "MySQL"
+            ]
+          },
+          {
+            "layer": "Storage",
+            "items": [
+              "Cloudflare R2"
+            ]
+          },
+          {
+            "layer": "Infrastructure",
+            "items": [
+              "Ubuntu VPS",
+              "Nginx",
+              "Cloudflare"
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "src": "images/projects/griebs-doc-1.webp",
+            "caption": "Developers page"
+          },
+          {
+            "src": "images/projects/griebs-doc-2.webp",
+            "caption": "Blog and market insights"
+          }
+        ]
+      }
     },
     {
       "name": "Faith Journey Bangladesh",
@@ -348,7 +778,82 @@
         "images/projects/faith-journey.webp",
         "images/projects/faith-journey-2.webp",
         "images/projects/faith-journey-3.webp"
-      ]
+      ],
+      "doc": {
+        "overview": "A single-vendor online store for modest wear in Bangladesh: abayas, hijabs, gowns, kaftans and more. A Next.js storefront talks to a Laravel backend, with Redis caching to keep the catalog fast.",
+        "features": [
+          {
+            "title": "Home page builder",
+            "body": "Staff arrange new arrivals, trending products, discounts, collections and shoppable videos without code."
+          },
+          {
+            "title": "Catalog with filters",
+            "body": "Browse by category, filter and search across the full range."
+          },
+          {
+            "title": "Order management",
+            "body": "Products and orders update in real time, with notifications to staff when an order needs processing."
+          },
+          {
+            "title": "Reports",
+            "body": "Sales and order reports for the business."
+          },
+          {
+            "title": "Online payments",
+            "body": "Checkout through SSLCommerz."
+          },
+          {
+            "title": "Fast listing and search",
+            "body": "Redis caching and tuned database queries for product listing and search."
+          }
+        ],
+        "security": [
+          "Payments go through SSLCommerz's hosted checkout, so card details never reach the store's server.",
+          "An order audit log records every change, with user activity tracking.",
+          "The site runs behind Cloudflare, and all HTTP traffic is redirected to HTTPS (301)."
+        ],
+        "tech": [
+          {
+            "layer": "Storefront",
+            "items": [
+              "Next.js",
+              "Tailwind CSS",
+              "Shadcn UI"
+            ]
+          },
+          {
+            "layer": "Backend and admin",
+            "items": [
+              "Laravel",
+              "Inertia.js",
+              "MySQL",
+              "Redis"
+            ]
+          },
+          {
+            "layer": "Payments",
+            "items": [
+              "SSLCommerz"
+            ]
+          },
+          {
+            "layer": "Infrastructure",
+            "items": [
+              "Cloudflare"
+            ]
+          }
+        ],
+        "screens": [
+          {
+            "src": "images/projects/faith-journey-doc-1.webp",
+            "caption": "Product listing with category filters"
+          },
+          {
+            "src": "images/projects/faith-journey-doc-2.webp",
+            "caption": "All categories"
+          }
+        ]
+      }
     }
   ],
   "writing": [
