@@ -443,6 +443,7 @@ html.dark .i-sun { display: block; }
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--page);
   animation: loader-out .4s ease 5s forwards; /* safety: hides itself if the page never reports ready */
 }
+.js.no-loader .loader { display: none; }
 .loader.done { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
 .loader-mark {
   display: grid; place-items: center; width: 88px; height: 88px; color: var(--ink);

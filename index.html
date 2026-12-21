@@ -14,6 +14,13 @@
 
     <script>
       document.documentElement.classList.add("js");
+      // loader only on a fresh visit (typed URL, outside link, reload), not when moving within the site
+      try {
+        const nav = performance.getEntriesByType("navigation")[0];
+        const type = nav ? nav.type : "navigate";
+        const fromSite = document.referrer && new URL(document.referrer).origin === location.origin;
+        if (type === "back_forward" || (type !== "reload" && fromSite)) document.documentElement.classList.add("no-loader");
+      } catch (e) {}
       // set theme before paint to avoid a flash
       let t;
       try { t = localStorage.getItem("theme"); } catch (e) {}
@@ -26,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TSESWXG19"></script>
