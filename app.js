@@ -62,14 +62,6 @@ const STEP_ICONS = [
   '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/>',
 ];
 
-// first `n` points visible, the rest folded into a <details>
-const points = (items, n = 3) => {
-  const li = (h) => `<li>${esc(h)}</li>`;
-  const rest = items.slice(n);
-  return `<ul class="points">${items.slice(0, n).map(li).join("")}</ul>` +
-    (rest.length ? `<details class="more"><summary>${rest.length} more</summary><ul class="points">${rest.map(li).join("")}</ul></details>` : "");
-};
-
 function render(d) {
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const v = deepGet(d, el.dataset.bind);
@@ -147,10 +139,7 @@ function render(d) {
       <h3><a class="card-link" href="${docUrl(p)}">${esc(p.name)}</a></h3>
       <p class="sub">${esc(p.subtitle)}</p>
       <div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-      <div class="links">
-        ${visit(p)}
-        <details class="more"><summary>What I built</summary>${points(p.highlights, 99)}</details>
-      </div>
+      <div class="links">${visit(p)}</div>
     </article>`).join(""));
 
   document.addEventListener("click", (e) => {
