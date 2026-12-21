@@ -26,7 +26,8 @@ if (heroBand) {
       navLinks.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  navLinks.forEach((a) => { const s = a.hash && document.querySelector(a.hash); if (s) spy.observe(s); });
+  // every section, so one without a nav link (Work, Writing) clears the highlight
+  document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
   spy.observe(heroBand); // no id, so it clears the highlight at the top
 }
 
@@ -205,7 +206,7 @@ function renderDoc(d) {
   const i = d.projects.findIndex((p) => p.slug === want);
   const p = d.projects[i], doc = p && p.doc;
   if (!doc) {
-    root.innerHTML = `<p>Project not found. <a class="doc-link" href="/projects.html">See all projects →</a></p>`;
+    root.innerHTML = `<p>Project not found. <a class="doc-link" href="/projects">See all projects →</a></p>`;
     return;
   }
   document.title = `${p.name} · Md Tanzid Haque`;
