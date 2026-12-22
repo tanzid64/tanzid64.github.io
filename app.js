@@ -55,18 +55,10 @@ if (docRoot) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// fade the loader out, but not before the logo has finished drawing
-function hideLoader() {
-  const el = document.querySelector(".loader");
-  if (el) setTimeout(() => el.classList.add("done"), calm ? 0 : Math.max(0, 1000 - performance.now()));
-}
-
-// fade-up on scroll, staggered among siblings
+// section heads fade up on scroll
 function initReveal() {
   if (calm) return;
-  const targets = document.querySelectorAll(
-    ".head, .page-head > *, .doc-body > section, .row, .service, .job-side, #job-panel, .job-item, .project, .steps li, .tools-title, .tools > *, .post, .contact > *, .foot-top > *"
-  );
+  const targets = document.querySelectorAll(".head");
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -82,17 +74,15 @@ function initReveal() {
       io.unobserve(el);
     });
   }, { rootMargin: "0px 0px -8% 0px" });
-  targets.forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight) return; // already on screen: hiding it now would flash
-    const i = [...el.parentElement.children].indexOf(el);
-    el.style.setProperty("--d", `${(i % 4) * 90}ms`);
+  // measure everything first, then change classes: mixing the two forces a layout per element
+  // already on screen stays as it is: hiding it now would flash
+  [...targets].filter((el) => el.getBoundingClientRect().top >= innerHeight).forEach((el) => {
     el.classList.add("reveal");
     io.observe(el);
   });
 }
 
 initReveal();
-hideLoader();
 
 // Google Analytics, loaded once the page is done so it does not compete with rendering
 window.dataLayer = window.dataLayer || [];

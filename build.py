@@ -61,12 +61,12 @@ STEP_ICONS = [
     '<path d="M5 12h12M13 6l6 6-6 6"/>',
     '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/>',
 ]
-LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
 SHIELD = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>'
 
 
 def icon(d):
-    return f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+    return f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
 
 
 def pad(i):
@@ -99,7 +99,7 @@ def visit(p):
 
 
 def doc_link(p):
-    return f'<a class="doc-link" href="/{p["slug"]}">Read the project doc <i aria-hidden="true">→</i></a>'
+    return f'<a class="doc-link" href="/{p["slug"]}">Read the project doc</a>'
 
 
 def shots_of(p):
@@ -128,18 +128,18 @@ def co_parts(c):
 
 
 def period(j):
-    return j["period"].replace(" — ", " – ")
+    return j["period"].replace(" — ", " to ")
 
 
 def job_meta(j):
-    return esc(j["role"] + " · " + re.sub(r" \d{4}", lambda y: " '" + y[0][-2:], period(j)))
+    return f'<span>{esc(j["role"])}</span><span>' + esc(re.sub(r" \d{4}", lambda y: " ’" + y[0][-2:], period(j))) + "</span>"
 
 
 def job_body(j):
     co, parent = co_parts(j["company"])
     name = f'<a href="{esc(j["href"])}" target="_blank" rel="noopener">{esc(co)} ↗</a>' if j.get("href") else esc(co)
     parent = f"<small>({esc(parent)})</small>" if parent else ""
-    return f'<p class="job-co">{name} {parent} · <small>{esc(j["location"])}</small></p>' + points(j["highlights"])
+    return f'<p class="job-co">{name} {parent} <small class="loc">{esc(j["location"])}</small></p>' + points(j["highlights"])
 
 
 def service(i, s):
@@ -161,7 +161,7 @@ def job_tab(i, j):
 
 def job_card(i, j):
     # every job is in the HTML; app.js shows the one whose tab is selected
-    now = '<span class="chip-now"><span class="dot"></span>Current role</span>' if j["current"] else ""
+    now = '<span class="chip-now">Current role</span>' if j["current"] else ""
     return f"""
     <article class="job-card"{"" if i == 0 else " hidden"}>
       <div class="job-top">
@@ -185,10 +185,10 @@ def project_card(i, p):
     return f"""
     <article class="project">
       <div class="shot">{img(p["image"], sizes="(max-width: 860px) 100vw, 546px")}</div>
-      <p class="meta">{pad(i)} · {esc(p["year"])}</p>
+      <p class="meta"><span>{pad(i)}</span><span>{esc(p["year"])}</span></p>
       <h3><a class="card-link" href="/{p["slug"]}">{esc(p["name"])}</a></h3>
       <p class="sub">{esc(p["subtitle"])}</p>
-      <div class="tags">{tags(p["stack"])}</div>
+      <div class="tags">{tags(p["stack"][:5])}</div>
       <div class="links">{visit(p)}{doc_link(p)}</div>
     </article>"""
 
@@ -200,7 +200,7 @@ def project_row(i, p):
     <article class="row" id="{esc(p["slug"])}">
       {media(p, shots_of(p), "media", alt, "(max-width: 900px) 100vw, 550px", load, f' aria-label="{esc(p["name"])} screenshots"')}
       <div class="row-body">
-        <p class="meta">{pad(i)} · {esc(p["year"])} · {esc(p["category"])}</p>
+        <p class="meta"><span>{pad(i)}</span><span>{esc(p["year"])}</span><span>{esc(p["category"])}</span></p>
         <h2>{esc(p["name"])}</h2>
         <p class="sub">{esc(p["subtitle"])}</p>
         <div class="row-links">{visit(p)}{doc_link(p)}</div>
@@ -215,7 +215,6 @@ def project_row(i, p):
 def step(i, s):
     return f"""
     <li>
-      <span class="n">{pad(i)}.</span>
       <span class="ico">{icon(STEP_ICONS[i % len(STEP_ICONS)])}</span>
       <h3>{esc(s["title"])}</h3><p>{esc(s["body"])}</p>
     </li>"""
@@ -224,10 +223,9 @@ def step(i, s):
 def post(w):
     return f"""
     <a class="post" href="{esc(w["link"])}" target="_blank" rel="noopener">
-      <span class="topic">{esc(w["topic"])}</span>
       <h3>{esc(w["title"])}</h3>
       <p>{esc(w["summary"])}</p>
-      <span class="visit">Read on Medium <i aria-hidden="true">↗</i></span>
+      <span class="post-foot"><span class="visit">Read on Medium <i aria-hidden="true">↗</i></span><span class="topic">{esc(w["topic"])}</span></span>
     </a>"""
 
 
@@ -236,7 +234,7 @@ def doc_parts(i, p):
     doc = p["doc"]
     screens = [(s["src"], s["caption"]) for s in doc["screens"]]
     shots = shots_of(p) + screens
-    sections = [("overview", "Overview"), ("features", "Features"), ("security", "Security"), ("technology", "Technology"),
+    sections = [("overview", "Overview"), ("features", "What it does"), ("security", "Security"), ("technology", "Technology"),
                 *([("screenshots", "Screenshots")] if screens else []), ("built", "What I built")]
     toc = "".join(f'<li><a href="#{id}">{t}</a></li>' for id, t in sections)
     feats = "".join(f'<div class="feat"><h3>{esc(f["title"])}</h3><p>{esc(f["body"])}</p></div>' for f in doc["features"])
@@ -246,8 +244,8 @@ def doc_parts(i, p):
     figures = f'<section id="screenshots"><h2>Screenshots</h2><div class="screens">{figures}</div></section>' if screens else ""
     return {
         "doc-hero-body": f"""
-          <a href="/projects" class="back-link">← All projects</a>
-          <p class="meta">{pad(i)} · {esc(p["year"])} · {esc(p["category"])}</p>
+          <a href="/projects" class="back-link">All projects</a>
+          <p class="meta"><span>{pad(i)}</span><span>{esc(p["year"])}</span><span>{esc(p["category"])}</span></p>
           <h1>{esc(p["name"])}</h1>
           <p class="lede">{esc(p["subtitle"])}</p>
           {visit(p)}
@@ -260,7 +258,7 @@ def doc_parts(i, p):
           </nav>
           <div class="doc-body">
             <section id="overview"><h2>Overview</h2><p class="doc-lede">{esc(doc["overview"])}</p></section>
-            <section id="features"><h2>Features</h2><div class="feat-grid">{feats}</div></section>
+            <section id="features"><h2>What it does</h2><div class="feat-grid">{feats}</div></section>
             <section id="security"><h2>Security protections</h2><ul class="sec-list">{security}</ul></section>
             <section id="technology"><h2>Technology</h2><dl class="tech">{tech}</dl></section>
             {figures}
@@ -279,14 +277,14 @@ parts = {  # id of an empty element in the templates -> its HTML
     "job-tabs": "".join(job_tab(i, j) for i, j in enumerate(jobs)),
     "job-panel": "".join(job_card(i, j) for i, j in enumerate(jobs)),
     "job-acc": "".join(job_item(j) for j in jobs),
-    "edu": f'<p class="label">Education</p><b>{esc(edu["degree"])}</b>{esc(edu["school"])} · GPA {esc(edu["gpa"])}<br>'
-           + " · ".join(f'{esc(l["name"])} ({esc(l["level"])})' for l in data["languages"]),
+    "edu": f'<p class="label">Education</p><b>{esc(edu["degree"])}</b>{esc(edu["school"])}<br>GPA {esc(edu["gpa"])}<br>'
+           + ", ".join(f'{esc(l["name"])} ({esc(l["level"])})' for l in data["languages"]),
     "stats": "".join(f'<div><dt>{esc(s["value"])}</dt><dd>{esc(s["label"])}</dd></div>' for s in data["stats"]),
     "projects-list": "".join(project_card(i, p) for i, p in enumerate(projects[:HOME_PROJECTS])),
     "principles-list": "".join(step(i, s) for i, s in enumerate(data["principles"])),
     "tools": "".join(f'<div><dt>{esc(g["category"])}</dt><dd class="tags">{tags(g["items"])}</dd></div>' for g in data["skills"]),
     "writing-list": "".join(post(w) for w in data["writing"]),
-    "project-count": f"{len(projects)} projects · " + ", ".join(dict.fromkeys(p["year"] for p in projects)),
+    "project-count": f"<span>{len(projects)} projects</span><span>" + ", ".join(dict.fromkeys(p["year"] for p in projects)) + "</span>",
     "all-projects": "".join(project_row(i, p) for i, p in enumerate(projects)),
 }
 

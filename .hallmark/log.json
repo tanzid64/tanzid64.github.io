@@ -1,0 +1,24 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "polish",
+  "scope": "site",
+  "genre": "modern-minimal",
+  "theme": "the project",
+  "prompt": "unslop the whole site",
+  "waived": [
+   "49b"
+  ],
+  "sections": [
+   "hero",
+   "services",
+   "experience",
+   "work",
+   "approach",
+   "writing",
+   "contact",
+   "footer"
+  ],
+  "date": "2026-12-22"
+ }
+]

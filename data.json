@@ -118,14 +118,14 @@
       "role": "Software Developer",
       "company": "Data Limited (Savoy Icecream Factory Ltd)",
       "location": "8th Floor, Navana Tower, Gulshan - 1, Dhaka",
-      "period": "July 2026 — Present",
+      "period": "Jul 2026 — Present",
       "current": true,
       "href": "https://data-ltd.com/",
       "highlights": [
         "AIROS ERP development: built features across the Laravel API and the React/TypeScript frontend.",
         "Sales & Distribution module: distributors, modern trade customers, orders, invoices, delivery orders, sales returns, POS and outbound shipments.",
         "Control Center module: users, HR, master data, organization setup and system settings, all redesigned on a shared workbench UI.",
-        "Enterprise-grade Finance module: collections, cash and bank verification, credit policies, base pricing and special pricing.",
+        "Finance module: collections, cash and bank verification, credit policies, base pricing and special pricing.",
         "Multi-level approval workflows: staged change requests that can be sent back, rejected or approved, with approval roles and substitutes.",
         "Optimized reports: paginated, generate-on-demand reports, background Excel/CSV exports and server-side PDF documents.",
         "Access-based data visibility: users see only the stores, zones and customers they have been granted.",
@@ -150,7 +150,7 @@
       "role": "Laravel Developer",
       "company": "Kiwii IT",
       "location": "Uttara, Dhaka",
-      "period": "Sep 2025 — June 2026",
+      "period": "Sep 2025 — Jun 2026",
       "current": false,
       "href": "https://kiwiiit.com/",
       "highlights": [
@@ -543,7 +543,7 @@
       ],
       "highlights": [
         "EMBA Admission Portal: built end to end, covering online application, payment, exam, viva, merit-based subject allocation and admission.",
-        "Grew paid applicants from 600–700 to 1,100–1,300 per intake, an increase of about 80%.",
+        "Grew paid applicants per intake from between 600 and 700 to between 1,100 and 1,300, an increase of about 80%.",
         "Integrated bKash payments with receipt PDFs, payment reconciliation and protection against duplicate-callback race conditions.",
         "Automated the admission pipeline: Excel/CSV marks import, absence handling, configurable viva eligibility, capacity-based viva board assignment and seat reallocation rounds.",
         "Built multi-channel notifications: OTP sign-up and login, templated email and SMS with bulk sending, delivery tracking and retries, and real-time Telegram alerts for admins.",
@@ -562,7 +562,7 @@
         "images/projects/emba-3.webp"
       ],
       "doc": {
-        "overview": "The end-to-end admission system for the Executive MBA at the Faculty of Business Studies, University of Dhaka. It covers online application, payment, the admission test, viva, merit-based subject allocation and final admission. Paid applicants grew from 600–700 to 1,100–1,300 per intake, about 80% more.",
+        "overview": "The end-to-end admission system for the Executive MBA at the Faculty of Business Studies, University of Dhaka. It covers online application, payment, the admission test, viva, merit-based subject allocation and final admission. Paid applicants per intake grew from between 600 and 700 to between 1,100 and 1,300, about 80% more.",
         "features": [
           {
             "title": "Applicant portal",
@@ -600,7 +600,7 @@
         "security": [
           "OTP verification at sign-up and login.",
           "Protection against duplicate bKash callbacks, so a payment can never be counted twice.",
-          "Role-based admin access, plus an impersonate-applicant mode so support staff can see an applicant's view without asking for a password.",
+          "Role-based admin access, plus an impersonate-applicant mode so support staff can see an applicant’s view without asking for a password.",
           "CSRF tokens on every form; session cookies are Secure, HttpOnly and SameSite=Lax.",
           "Registration closes automatically when no admission window is open.",
           "Queue workers run on a schedule, and CI scans every push with ClamAV before deploying to cPanel."
@@ -688,7 +688,7 @@
         "images/projects/drhomes-3.webp"
       ],
       "doc": {
-        "overview": "A Dubai real estate website for D&R Homes. A Next.js frontend on a Laravel API lists off-plan, secondary and rental properties, gives each one a detailed listing page, and connects buyers with the agency's property experts.",
+        "overview": "A Dubai real estate website for D&R Homes. A Next.js frontend on a Laravel API lists off-plan, secondary and rental properties, gives each one a detailed listing page, and connects buyers with the agency’s property experts.",
         "features": [
           {
             "title": "Property search",
@@ -769,7 +769,7 @@
           },
           {
             "src": "images/projects/drhomes-doc-3.webp",
-            "caption": "Team page with the agency's property experts"
+            "caption": "Team page with the agency’s property experts"
           },
           {
             "src": "images/projects/drhomes-doc-4.webp",
@@ -837,7 +837,7 @@
           }
         ],
         "security": [
-          "Payments go through SSLCommerz's hosted checkout, so card details never reach the store's server.",
+          "Payments go through SSLCommerz’s hosted checkout, so card details never reach the store’s server.",
           "An order audit log records every change, with user activity tracking.",
           "The site runs behind Cloudflare, and all HTTP traffic is redirected to HTTPS (301)."
         ],
@@ -888,19 +888,19 @@
   "writing": [
     {
       "title": "Permission Architecture: RBAC in Scalable Systems",
-      "summary": "Designed and explained scalable role-based access control for SaaS applications — covering structure, trade-offs, and implementation patterns.",
+      "summary": "Designed and explained scalable role-based access control for SaaS applications, covering structure, trade-offs, and implementation patterns.",
       "topic": "Architecture",
       "link": "https://tanzid64.medium.com/permission-architecture-problem-solution-2116217f7736"
     },
     {
       "title": "Async Processing with Queues & Laravel Horizon",
-      "summary": "Explored queue-based architecture for handling background jobs — improving system performance and reliability in production environments.",
+      "summary": "Explored queue-based architecture for handling background jobs, improving system performance and reliability in production environments.",
       "topic": "Backend",
       "link": "https://tanzid64.medium.com/the-hidden-backbone-of-scalable-apps-async-tasks-queues-processes-laravel-horizon-explained-fc9afea91beb"
     },
     {
       "title": "Load Balancing Strategies for High-Traffic Systems",
-      "summary": "Analyzed L4/L7 load balancing techniques, algorithms, and scaling patterns — and their role in building resilient distributed systems.",
+      "summary": "Analyzed L4/L7 load balancing techniques, algorithms, and scaling patterns, and their role in building resilient distributed systems.",
       "topic": "Systems",
       "link": "https://tanzid64.medium.com/how-load-balancers-keep-the-internet-alive-6a516792abc7"
     }
@@ -916,11 +916,11 @@
     },
     {
       "title": "Ship, then iterate",
-      "body": "Product-oriented thinking — balance speed, quality, and user impact. Get something real in front of users early."
+      "body": "Product-oriented thinking: balance speed, quality, and user impact. Get something real in front of users early."
     },
     {
       "title": "AI as leverage",
-      "body": "Modern dev workflows treat AI as a power tool — for codegen, review, and exploration — not a replacement for engineering judgment."
+      "body": "Modern dev workflows treat AI as a power tool for codegen, review, and exploration, not a replacement for engineering judgment."
     }
   ],
   "education": {
