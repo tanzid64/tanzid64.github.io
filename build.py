@@ -40,8 +40,7 @@ shutil.copytree(".", OUT, ignore=shutil.ignore_patterns(".*", OUT, "build.py"))
 
 data = json.load(open("data.json", encoding="utf-8"))
 me = data["profile"]
-# shortcut: home and /projects preview with the first project screenshot, until there is a dedicated share image
-cover = next(p["image"] for p in data["projects"] if not p["image"].split("?")[0].endswith(".svg"))
+cover = "images/og.png"  # 1200x630 screenshot of the home page hero; retake it when the hero changes
 person = json.dumps({
     "@context": "https://schema.org", "@type": "Person", "name": me["name"], "jobTitle": me["title"],
     "url": SITE + "/", "sameAs": ["https://" + u for u in me["social"].values()],
