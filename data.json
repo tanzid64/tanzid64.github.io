@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Md Tanzid Haque",
+    "name": "Tanzid Haque",
     "title": "Software Engineer",
     "tagline": "I turn manual business processes like sales, approvals, finance and reporting into reliable software, so your team spends less time on paperwork and more on the work that grows the business.",
     "summary": "Software Engineer with 4+ years of experience building production systems that automate how businesses run: ERP modules, multi-level approval workflows, payments and reporting. I focus on clean architecture, fast and reliable software, and delivery you can plan around, using AI-assisted tooling to move quickly without compromising code quality.",
@@ -293,6 +293,7 @@
     {
       "name": "Lanka Express Agency Management System",
       "slug": "lanka-express-agency-management-system",
+      "description": "CRM and public website I built for Lanka Express, a visa consultancy in Dhaka: lead-to-visa pipeline, invoicing and PDF documents. Laravel, Inertia, React.",
       "subtitle": "Lanka Express, visa and immigration consultancy, Dhaka",
       "stack": [
         "Laravel",
@@ -411,6 +412,7 @@
     {
       "name": "FBS",
       "slug": "fbs",
+      "description": "Website of the Faculty of Business Studies, University of Dhaka: a Laravel and Livewire CMS I built with a block-based page builder and admin-managed SEO.",
       "subtitle": "Faculty of Business Studies, University of Dhaka",
       "stack": [
         "Laravel",
@@ -530,6 +532,7 @@
     {
       "name": "EMBA Admission",
       "slug": "emba-admission",
+      "description": "Executive MBA admission system I built for the University of Dhaka: online applications, bKash payments, exam, viva and seat allocation. Laravel, Livewire.",
       "subtitle": "Executive MBA Admission system, Faculty of Business Studies, University of Dhaka",
       "stack": [
         "Laravel",
@@ -657,6 +660,7 @@
     {
       "name": "D&R Homes Dubai",
       "slug": "dr-homes-dubai",
+      "description": "Dubai real estate platform I built for D&R Homes: off-plan, secondary and rental listings, property search and lead capture. Next.js on a Laravel API.",
       "subtitle": "A Dubai real estate listing platform for D&R Homes, with off-plan, secondary and rental properties.",
       "stack": [
         "Next.js",
@@ -777,6 +781,7 @@
     {
       "name": "Faith Journey Bangladesh",
       "slug": "faith-journey-bangladesh",
+      "description": "Online clothing store I built for Faith Journey Bangladesh: home page builder, order management, SSLCommerz payments and Redis caching. Laravel and Next.js.",
       "subtitle": "A single vendor e-commerce platform for cloathing products in Bangladesh.",
       "stack": [
         "Laravel",

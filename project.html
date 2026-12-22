@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Project · Md Tanzid Haque</title>
+    <title>Project · Tanzid Haque</title>
     <meta
       name="description"
-      content="Project documentation by Md Tanzid Haque: features, security protections, technology and screenshots."
+      content="Project documentation by Tanzid Haque: features, security protections, technology and screenshots."
     />
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -23,20 +23,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=18" />
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TSESWXG19"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-3TSESWXG19');
-    </script>
+    <!-- fonts load without blocking the first paint -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" /></noscript>
+    <link rel="stylesheet" href="styles.css?v=19" />
   </head>
 
   <body>
@@ -75,26 +65,11 @@
 
     <main id="top">
       <section id="doc-hero" class="band">
-        <div class="wrap doc-hero" id="doc-hero-body">
-          <a href="/projects" class="back-link">← All projects</a>
-          <!-- skeleton, removed when data.json renders -->
-          <div class="sk-group sk-hero" data-sk aria-hidden="true">
-            <span class="sk sk-line" style="width:180px"></span>
-            <span class="sk sk-title" style="width:min(520px, 80%)"></span>
-            <span class="sk sk-line" style="width:min(560px, 92%)"></span><span class="sk sk-line" style="width:min(380px, 70%)"></span>
-            <div class="doc-media"><span class="sk sk-shot"></span></div>
-          </div>
-        </div>
+        <div class="wrap doc-hero" id="doc-hero-body"></div>
       </section>
 
       <section class="section">
-        <div class="wrap doc" id="doc">
-          <div class="doc-toc sk-group" aria-hidden="true"><span class="sk sk-line" style="width:90px"></span><span class="sk sk-line" style="width:80px"></span><span class="sk sk-line" style="width:100px"></span><span class="sk sk-line" style="width:70px"></span><span class="sk sk-line" style="width:95px"></span><span class="sk sk-line" style="width:85px"></span></div>
-          <div class="doc-body" aria-hidden="true">
-            <div class="sk-group"><span class="sk sk-h2"></span><span class="sk sk-line" style="width:100%"></span><span class="sk sk-line" style="width:94%"></span><span class="sk sk-line" style="width:60%"></span></div>
-            <div class="sk-group"><span class="sk sk-h2"></span><div class="feat-grid"><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span><span class="sk sk-card"></span></div></div>
-          </div>
-        </div>
+        <div class="wrap doc" id="doc"></div>
       </section>
 
       <section id="contact" class="band">
@@ -129,7 +104,7 @@
 
           <div class="foot-cols">
             <div>
-              <h4>Explore</h4>
+              <h3>Explore</h3>
               <ul>
                 <li><a href="/#services">Services</a></li>
                 <li><a href="/#experience">Experience</a></li>
@@ -139,7 +114,7 @@
               </ul>
             </div>
             <div>
-              <h4>Elsewhere</h4>
+              <h3>Elsewhere</h3>
               <ul>
                 <li><a href="https://github.com/tanzid64" target="_blank" rel="noopener">GitHub ↗</a></li>
                 <li><a href="https://linkedin.com/in/tanzid64" target="_blank" rel="noopener">LinkedIn ↗</a></li>
@@ -148,7 +123,7 @@
               </ul>
             </div>
             <div>
-              <h4>Contact</h4>
+              <h3>Contact</h3>
               <ul>
                 <li><a id="foot-mail" href="#"></a></li>
                 <li><a href="tel:+8801708915045" data-bind="profile.phone"></a></li>
@@ -160,12 +135,12 @@
         </div>
 
         <div class="foot-bottom">
-          <span>© <span id="year"></span> Md Tanzid Haque. All rights reserved.</span>
+          <span>© <span id="year"></span> Tanzid Haque. All rights reserved.</span>
           <a href="#top" class="foot-up">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>
 
-    <script src="app.js?v=16"></script>
+    <script src="app.js?v=17" defer></script>
   </body>
 </html>
