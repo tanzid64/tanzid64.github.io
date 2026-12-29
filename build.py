@@ -309,8 +309,13 @@ shutil.copytree(".", OUT, ignore=shutil.ignore_patterns(".*", OUT, "*.py", "__py
 
 cover = "images/og.png"  # 1200x630 screenshot of the home page hero; retake it when the hero changes
 author = {"@type": "Person", "name": me["name"], "url": SITE + "/"}
+org = lambda j: {"@type": "Organization", "name": co_parts(j["company"])[0], **({"url": j["href"]} if j.get("href") else {})}
 person = ld({
-    "@context": "https://schema.org", **author, "jobTitle": me["title"],
+    "@context": "https://schema.org", **author, "jobTitle": me["title"], "description": me["summary"],
+    # services name the business side (ERP, payments), skills the tools
+    "knowsAbout": [s["title"] for s in data["services"]] + [t for g in data["skills"] for t in g["items"]],
+    "worksFor": [org(j) for j in jobs if j["current"]],
+    "alumniOf": {"@type": "CollegeOrUniversity", "name": edu["school"]},
     "sameAs": ["https://" + u for u in me["social"].values()],
     "address": {"@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD"},
 })
@@ -342,6 +347,18 @@ with open(os.path.join(OUT, "project.html"), "w", encoding="utf-8") as f:
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+# llms.txt (llmstxt.org): a plain Markdown summary for AI tools, from the same data as the pages
+link = lambda t, u, note: f"- [{t}]({u}): {note}"
+llms = [f"# {me['name']}", "", f"> {me['tagline']}", "", me["summary"], "",
+        f"{me['title']} in {me['location']}. {me['availability']}. Email: {me['email']}", "",
+        "## Projects", "", *[link(p["name"], f"{SITE}/{p['slug']}", p["subtitle"]) for p in projects], "",
+        "## Experience", "", *[f"- {j['role']}, {j['company']} ({period(j)})" for j in jobs], "",
+        "## Writing", "", *[link(w["title"], w["link"], w["summary"]) for w in data["writing"]], "",
+        "## Links", "", link("Home", SITE + "/", "services, experience and contact"),
+        link("All projects", SITE + "/projects", "every project with what I built and the stack"),
+        *[link({"github": "GitHub", "linkedin": "LinkedIn"}.get(k, k.title()), "https://" + u, "profile") for k, u in me["social"].items()]]
+with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+    f.write("\n".join(llms) + "\n")
 print(f"built {OUT}/")
 
 if sys.argv[1:] == ["serve"]:
